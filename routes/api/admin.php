@@ -25,50 +25,52 @@ Route::prefix('v1/admin')
                         Route::get('dashboard', 'index');
                     });
             });
-    });
 
-
-Route::middleware('auth:sanctum')
-    ->prefix('clients')
-    ->group(function () {
-        Route::controller(ClientController::class)
+        Route::middleware('auth:sanctum')
+            ->prefix('clients')
             ->group(function () {
-                Route::get('index', 'index');
-                Route::post('create', 'store');
-                Route::post('update/{id}', 'update');
-                Route::delete('delete/{id}', 'destroy');
+                Route::controller(ClientController::class)
+                    ->group(function () {
+                        Route::get('index', 'index');
+                        Route::post('create', 'store');
+                        Route::post('update/{id}', 'update');
+                        Route::delete('delete/{id}', 'destroy');
+                    });
+            });
+
+
+        Route::middleware('auth:sanctum')
+            ->prefix('works')
+            ->group(function () {
+                Route::controller(WorkController::class)
+                    ->group(function () {
+                        Route::get('index', 'index');
+                    });
+            });
+
+
+        Route::middleware('auth:sanctum')
+            ->prefix('freelancers')
+            ->group(function () {
+                Route::controller(FreelancerController::class)
+                    ->group(function () {
+                        Route::get('index', 'index');
+                        Route::post('create', 'store');
+                        Route::post('update/{id}', 'update');
+                        Route::delete('delete/{id}', 'destroy');
+                    });
+            });
+
+
+        Route::middleware('auth:sanctum')
+            ->prefix('profiles')
+            ->group(function () {
+                Route::controller(ProfileController::class)
+                    ->group(function () {
+                        Route::get('index', 'index');
+                    });
             });
     });
 
 
-Route::middleware('auth:sanctum')
-    ->prefix('works')
-    ->group(function () {
-        Route::controller(WorkController::class)
-            ->group(function () {
-                Route::get('index', 'index');
-            });
-    });
 
-
-Route::middleware('auth:sanctum')
-    ->prefix('freelancers')
-    ->group(function () {
-        Route::controller(FreelancerController::class)
-            ->group(function () {
-                Route::get('index', 'index');
-                Route::post('create', 'store');
-                Route::post('update/{id}', 'update');
-                Route::delete('delete/{id}', 'destroy');
-            });
-    });
-
-
-Route::middleware('auth:sanctum')
-    ->prefix('profiles')
-    ->group(function () {
-        Route::controller(ProfileController::class)
-            ->group(function () {
-                Route::get('index', 'index');
-            });
-    });
