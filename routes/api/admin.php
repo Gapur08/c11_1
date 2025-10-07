@@ -1,12 +1,12 @@
 <?php
 
 use App\Http\Controllers\Api\Admin\AuthController;
+use App\Http\Controllers\Api\Admin\ClientController;
 use App\Http\Controllers\Api\Admin\DashboardController;
+use App\Http\Controllers\Api\Admin\FreelancerController;
+use App\Http\Controllers\Api\Admin\ProfileController;
+use App\Http\Controllers\Api\Admin\WorkController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ClientController;
-use App\Http\Controllers\WorkController;
-use App\Http\Controllers\FreelancerController;
-use App\Http\Controllers\ProfileController;
 
 Route::prefix('v1/admin')
     ->group(function () {

@@ -1,10 +1,11 @@
 <?php
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Api\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\Client;
-use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class ClientController extends Controller
 {
@@ -41,7 +42,7 @@ class ClientController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Client başarıyla oluşturuldu.',
+            'message' => 'Client create successifully.',
             'data' => $client
         ], 201);
     }
@@ -51,7 +52,7 @@ class ClientController extends Controller
 
         if (!$client) {
             return response()->json([
-                'message' => 'Client bulunamadı.'
+                'message' => 'Client not found.'
             ], 404);
         }
 
@@ -74,7 +75,7 @@ class ClientController extends Controller
         ]);
 
         return response()->json([
-            'message' => 'Client başarıyla güncellendi.',
+            'message' => 'Client update successifully.',
             'data' => $client
         ]);
     }
@@ -86,12 +87,12 @@ class ClientController extends Controller
 
         if (!$client) {
             return response()->json([
-                'message' => 'Client bulunamadı.'
+                'message' => 'Client tapylmady.'
             ], 404);
         }
 
         return response()->json([
-            'message' => 'Client hasmany relationlari var.'
+            'message' => 'Client 100_bal.'
         ]);
     }
 
